@@ -1,8 +1,37 @@
 <!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://world.openfoodfacts.org; img-src blob:; media-src blob:; form-action 'none'; base-uri 'none'"><title>Cadentra · Diario privado</title><style>
 :root{color-scheme:dark;--ink:#141722;--surface:#202534;--raised:#2A3040;--white:#F5F7FF;--muted:#AEB8CA;--amber:#FFC857;--mint:#57D9BC;--ice:#9CB5FF}
 *{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--white);font:16px/1.5 system-ui,sans-serif}main{max-width:660px;margin:auto;padding:20px max(16px,env(safe-area-inset-left)) calc(100px + env(safe-area-inset-bottom));overflow-wrap:anywhere}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #41495b;padding-bottom:15px}header strong{font-size:1.35rem;letter-spacing:-.05em;display:flex;align-items:center;gap:11px}header strong:before{content:'';width:21px;height:22px;background:linear-gradient(115deg,transparent 23%,var(--amber) 24% 41%,transparent 42% 52%,var(--amber) 53% 69%,transparent 70%)}header span,small,label{color:var(--muted)}h1{font-size:clamp(2.65rem,10vw,3.5rem);letter-spacing:-.065em;line-height:1;margin:30px 0 20px}h2{font-size:1.25rem;letter-spacing:-.025em;margin:0 0 10px}h3{font-size:1rem;margin:15px 0 2px}article,details{background:var(--surface);border:1px solid #383f50;border-radius:18px;padding:18px;margin:12px 0;box-shadow:0 4px 12px #080b131f}article.hero{background:linear-gradient(125deg,var(--raised),var(--surface));border-top:3px solid var(--ice)}.hero b,#activeFigure{font-size:clamp(2.5rem,11vw,3.8rem);line-height:1.1;font-weight:650;letter-spacing:-.065em;font-variant-numeric:tabular-nums}.hero b,#dailyMacros{color:var(--ice)}#dailyMacros{border-top:1px solid #424b60;margin-top:14px;padding-top:12px}#activeCard{border-top:3px solid var(--mint)}#activeFigure,#timer{color:var(--mint)}.row,nav{display:flex;gap:8px;flex-wrap:wrap}button,input,select{font:inherit;min-height:46px;max-width:100%;border-radius:11px}button{padding:10px 15px;cursor:pointer;border:1px solid #697487;background:var(--raised);color:var(--white);font-weight:600}button.primary{background:var(--amber);border-color:var(--amber);color:var(--ink)}input,select{width:100%;min-width:0;background:var(--ink);color:var(--white);border:1px solid #748096;padding:9px 10px;margin-top:4px}input::placeholder{color:var(--muted);opacity:1}input::file-selector-button{background:var(--raised);color:var(--white);border:0;border-radius:5px;padding:6px}label{display:block;margin:12px 0}small{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.grid label{min-width:0}p{margin:8px 0}nav{position:fixed;z-index:2;bottom:0;left:0;right:0;justify-content:center;background:var(--surface);border-top:1px solid #495265;padding:7px 10px calc(7px + env(safe-area-inset-bottom))}nav button{flex:1;max-width:155px;color:var(--muted);background:transparent;border:1px solid transparent}nav [aria-current=page]{background:var(--raised);color:var(--white);border-color:#758199}.item{padding:10px 0;border-top:1px solid #444c5d;white-space:pre-line;font-variant-numeric:tabular-nums}.item:empty{display:none}summary{cursor:pointer}#preview{display:block;max-height:230px;max-width:100%;border-radius:12px;margin:12px auto}[hidden]{display:none!important}#notice:not(:empty){position:sticky;bottom:calc(74px + env(safe-area-inset-bottom));background:var(--raised);border:1px solid var(--mint);padding:10px;border-radius:10px}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--ice);outline-offset:2px}.row button{margin-bottom:6px}pre{max-width:100%;overflow-wrap:anywhere}
+/* PULSE panel: dark instrument-style cards from the former PULSE prototype. */
+#pulse h1{margin-bottom:10px}
+#pulse .pulse-eyebrow{display:block;color:var(--mint);font-size:.875rem;letter-spacing:.14em;font-weight:750;margin:29px 0 0}
+#pulse .pulse-eyebrow+h1{margin-top:7px}
+#pulse .pulse-subtitle,#pulse .pulse-muted{color:var(--muted)}
+#pulse .pulse-hero{background:radial-gradient(ellipse at 50% 22%,#194442 0%,#1d3039 37%,var(--surface) 78%);border-top:3px solid var(--mint)}
+#pulse .pulse-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:.9rem 0 0}
+#pulse .pulse-week button{font-size:.875rem;padding:.45rem 0;min-width:0;border-color:#536475}
+#pulse .pulse-week [aria-pressed=true]{color:var(--ink);background:var(--mint);border-color:var(--mint)}
+#pulse .pulse-week span{display:block;line-height:1.35}
+#pulse .pulse-ring{display:grid;place-items:center;position:relative;width:min(100%,170px);aspect-ratio:1;border:8px solid #65dcc6;border-radius:50%;box-shadow:0 0 20px #57d9bc28,inset 0 0 16px #57d9bc2b;margin:19px auto 15px;text-align:center}
+#pulse .pulse-ring.empty{border-color:#538078;box-shadow:none}
+#pulse .pulse-ring strong{display:block;color:var(--mint);white-space:nowrap;font-size:clamp(1.3rem,5.5vw,1.65rem);letter-spacing:-.05em;line-height:1.18}
+#pulse .pulse-ring span{font-size:.9rem;color:var(--white)}
+#pulse .pulse-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#pulse .pulse-tile{background:var(--ink);padding:10px;border:1px solid #465267;border-radius:12px;min-width:0}
+#pulse .pulse-tile dt{color:var(--muted);font-size:.875rem;line-height:1.35}
+#pulse .pulse-tile dd{margin:4px 0 0;font-weight:720;line-height:1.25;color:var(--white);font-variant-numeric:tabular-nums}
+#pulse .pulse-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+#pulse .pulse-form-grid label{min-width:0}
+#pulseLogStatus{min-height:1.5em}
+nav:has(button[data-id=pulse]){display:grid;grid-template-columns:repeat(4,minmax(0,150px));gap:4px}
+nav:has(button[data-id=pulse]) button{width:100%;padding-inline:3px}
+
+.home-rings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,2vw,16px);padding:18px 4px 12px;margin:0 0 14px;border-block:1px solid #394051}
+button.home-link{min-width:0;display:grid;justify-items:center;align-content:start;gap:9px;background:transparent;border:0;padding:4px 0;color:var(--white)}
+.home-loop{width:min(100%,145px);aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:clamp(5px,1.4vw,8px) solid var(--accent);border-radius:50%;background:var(--surface);box-shadow:inset 0 0 16px #14172266}
+.home-loop strong{font-size:clamp(.95rem,4vw,1.7rem);letter-spacing:-.055em;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--accent)}
+.home-loop small{font-size:.75rem;font-weight:500}.home-link.empty .home-loop{border-color:#535e70}.home-label{font-weight:650}
 </style><main><header><strong>Cadentra</strong><span id="date"></span></header><aside id="startup" role="status"><p>Si los botones no responden, esta vista puede estar mostrando solo el archivo. Abre la dirección web privada de Cadentra en Safari con JavaScript activado.</p></aside>
-<section id="today"><h1>Hoy</h1><article class="hero"><h2>Energía consumida</h2><b id="energy">0</b> kcal<p id="counts"></p><div id="dailyMacros"></div></article><article id="activeCard"><h2>Energía activa registrada</h2><div id="activeFigure"></div><div id="activeTotal"></div></article><button class="primary" id="openFood">Registrar alimento</button><article><h2>Registros de hoy</h2><div id="activity"></div></article><details><summary>Privacidad y próximas funciones</summary><p>Usa datos ficticios. El diario se guarda en este navegador. Borrar sus datos elimina los registros. Al consultar un producto solo se envía su código a Open Food Facts.</p><p>Pendientes: recetas y plan semanal, cámara para contar flexiones, tendencias de largo plazo e importación local desde Salud con autorización.</p><details><summary>Modelo local y licencias</summary><p>MobileNet V1 (ImageNet) y TensorFlow.js, Google y colaboradores. La identificación reconoce un conjunto limitado de alimentos. Las porciones se confirman a mano.</p><pre style="white-space:pre-wrap">
+<section id="today"><h1>Inicio</h1><div class="home-rings" role="group" aria-label="Resumen de hoy"><button class="home-link" type="button" data-dest="food" style="--accent:var(--amber)"><span class="home-loop"><strong id="homeCalories">—</strong><small id="homeCaloriesUnit">kcal</small></span><span class="home-label">Calorías</span></button><button class="home-link" type="button" data-dest="work" style="--accent:var(--ice)"><span class="home-loop"><strong id="homeSets">—</strong><small id="homeSetsUnit">series</small></span><span class="home-label">Entreno</span></button><button class="home-link" type="button" data-dest="pulse" style="--accent:var(--mint)"><span class="home-loop"><strong id="homeSleep">—</strong><small id="homeSleepUnit">h · min</small></span><span class="home-label">Sueño</span></button></div><article class="hero"><h2>Energía consumida</h2><b id="energy">0</b> kcal<p id="counts"></p><div id="dailyMacros"></div></article><article id="activeCard"><h2>Energía activa registrada</h2><div id="activeFigure"></div><div id="activeTotal"></div></article><button class="primary" id="openFood">Registrar alimento</button><article><h2>Registros de hoy</h2><div id="activity"></div></article><details><summary>Privacidad y próximas funciones</summary><p>Usa datos ficticios. El diario se guarda en este navegador. Borrar sus datos elimina los registros. Al consultar un producto solo se envía su código a Open Food Facts.</p><p>Pendientes: recetas y plan semanal, cámara para contar flexiones, tendencias de largo plazo e importación local desde Salud con autorización.</p><details><summary>Modelo local y licencias</summary><p>MobileNet V1 (ImageNet) y TensorFlow.js, Google y colaboradores. La identificación reconoce un conjunto limitado de alimentos. Las porciones se confirman a mano.</p><pre style="white-space:pre-wrap">
                                  Apache License
                            Version 2.0, January 2004
                         http://www.apache.org/licenses/
@@ -206,14 +235,48 @@
    limitations under the License.
 </pre></details></details></section>
 <section id="food" hidden><h1>Diario</h1><article><h2>Foto del plato</h2><p>Busca coincidencias visuales en este dispositivo. Una foto no mide gramos ni identifica todos los ingredientes. Confirma cada alimento y su porción.</p><label>Elegir o tomar foto<input id="plate" type="file" accept="image/*"></label><img id="preview" alt="Foto para revisar" hidden><p id="vision" role="status"></p><div class="row" id="suggestions"></div><label>Ingrediente del plato<select id="ingredient"><option value="">Selecciona alimento y preparación</option></select></label><button type="button" id="useIngredient">Revisar ingrediente</button><p>En un plato mixto, confirma un ingrediente, vuelve al catálogo y añade el siguiente a la misma comida.</p><button type="button" id="manual">Identificar a mano</button></article><article><h2>Buscar producto</h2><label>Foto o captura del código EAN-13<input id="photo" type="file" accept="image/*"></label><small>Encuadra el código horizontal, bien iluminado. La imagen se procesa aquí.</small><label>Código de barras<input id="barcode" inputmode="numeric" maxlength="14"></label><button id="lookup">Consultar producto</button><p id="status" role="status"></p></article><article><h2>Revisar ficha del alimento</h2><p id="foodSource">Entrada manual · valores de la etiqueta.</p><form id="meal"><label>Comida<select id="occasion"><option>Desayuno</option><option>Comida</option><option>Cena</option><option>Tentempié</option></select></label><p>Introduce los valores de la etiqueta por 100 g. Deja en blanco lo que desconozcas.</p><label>Nombre<input id="nameFood" maxlength="100" required></label><label>Categoría del alimento<input id="category" maxlength="100" placeholder="Ej. Fruta"></label><label>Energía por 100 g (kcal)<input id="kcal" type="number" step="any" min="0" max="1000"></label><div class="grid"><label>Proteína (g/100 g)<input id="protein" type="number" min="0" max="100" step="any"></label><label>Carbohidratos (g/100 g)<input id="carbs" type="number" min="0" max="100" step="any"></label><label>Grasas (g/100 g)<input id="fat" type="number" min="0" max="100" step="any"></label></div><label>Porción (g)<input id="grams" type="number" step="any" min="0.1" max="10000" placeholder="Confirma los gramos" required></label><button class="primary">Confirmar y guardar alimento</button><button type="button" id="moreIngredient">Elegir otro ingrediente</button></form></article><article><h2>Historial de comidas</h2><div id="meals"></div></article></section>
-<section id="work" hidden><h1>Entreno</h1><article><h2>Mis rutinas</h2><form id="routine"><label>Crear o editar<select id="editor"></select></label><label>Nombre de la rutina<input id="routineName" required maxlength="80" placeholder="Ej. Fuerza A"></label><label>Ejercicios, separados por comas<input id="moves" required maxlength="300" placeholder="Sentadilla, remo"></label><button>Guardar rutina</button></form></article><article><h2>Registrar serie</h2><form id="setForm"><label>Rutina<select id="plan"></select></label><label>Ejercicio<select id="move"></select></label><label>Repeticiones<input id="reps" type="number" min="1" max="999" required value="10"></label><label>Carga opcional (kg)<input id="kg" type="number" step="any" min="0" max="1000" placeholder="Sin carga registrada"></label><label>Descanso (segundos)<input id="rest" type="number" min="0" max="3600" value="60" required></label><button class="primary">Guardar serie e iniciar descanso</button></form><p id="timer"></p></article><article><h2>Progreso por ejercicio</h2><label>Ejercicio registrado<select id="progressMove"></select></label><div id="progress"></div></article><article><h2>Energía activa</h2><p>Anota el valor de tu fuente. Puedes guardar el entreno sin este dato.</p><form id="activeForm"><label>Energía activa (kcal)<input id="activeKcal" type="number" min="0" max="20000" step="any" required></label><label>Fuente<select id="source"><option>Reloj (introducido a mano)</option><option>Máquina de ejercicio (introducido a mano)</option><option>Estimación manual</option></select></label><button>Guardar energía activa</button></form><div id="activeHistory"></div></article><article><h2>Historial de series</h2><div id="sets"></div></article></section><p id="notice" role="status"></p></main><nav aria-label="Secciones"><button data-id="today">Hoy</button><button data-id="food">Diario</button><button data-id="work">Entreno</button></nav>
+<section id="work" hidden><h1>Entreno</h1><article><h2>Mis rutinas</h2><form id="routine"><label>Crear o editar<select id="editor"></select></label><label>Nombre de la rutina<input id="routineName" required maxlength="80" placeholder="Ej. Fuerza A"></label><label>Ejercicios, separados por comas<input id="moves" required maxlength="300" placeholder="Sentadilla, remo"></label><button>Guardar rutina</button></form></article><article><h2>Registrar serie</h2><form id="setForm"><label>Rutina<select id="plan"></select></label><label>Ejercicio<select id="move"></select></label><label>Repeticiones<input id="reps" type="number" min="1" max="999" required value="10"></label><label>Carga opcional (kg)<input id="kg" type="number" step="any" min="0" max="1000" placeholder="Sin carga registrada"></label><label>Descanso (segundos)<input id="rest" type="number" min="0" max="3600" value="60" required></label><button class="primary">Guardar serie e iniciar descanso</button></form><p id="timer"></p></article><article><h2>Progreso por ejercicio</h2><label>Ejercicio registrado<select id="progressMove"></select></label><div id="progress"></div></article><article><h2>Energía activa</h2><p>Anota el valor de tu fuente. Puedes guardar el entreno sin este dato.</p><form id="activeForm"><label>Energía activa (kcal)<input id="activeKcal" type="number" min="0" max="20000" step="any" required></label><label>Fuente<select id="source"><option>Reloj (introducido a mano)</option><option>Máquina de ejercicio (introducido a mano)</option><option>Estimación manual</option></select></label><button>Guardar energía activa</button></form><div id="activeHistory"></div></article><article><h2>Historial de series</h2><div id="sets"></div></article></section><section id="pulse" hidden aria-labelledby="pulseTitle">
+  <span class="pulse-eyebrow">PULSE · RECUPERACIÓN</span>
+  <h1 id="pulseTitle">Descanso y carga</h1>
+  <p class="pulse-subtitle">Consulta tu descanso y las series registradas en Cadentra.</p>
+  <article class="pulse-hero">
+    <h2 id="pulseSummary">Resumen del día</h2>
+    <div id="pulseWeek" class="pulse-week" aria-label="Últimos siete días"></div>
+    <div class="pulse-ring empty" id="pulseRing"><div><strong id="pulseSleepValue">—</strong><span>Sueño registrado</span></div></div>
+    <dl class="pulse-tiles">
+      <div class="pulse-tile"><dt>Carga registrada</dt><dd id="pulseSetsValue">Sin series</dd></div>
+      <div class="pulse-tile"><dt>Pasos</dt><dd id="pulseStepsValue">Sin datos</dd></div>
+      <div class="pulse-tile"><dt>Pulso en reposo</dt><dd id="pulseHrValue">Sin datos</dd></div>
+      <div class="pulse-tile"><dt>Variabilidad cardíaca</dt><dd id="pulseHrvValue">Sin datos</dd></div>
+    </dl>
+    <small>La carga muestra series y repeticiones, no una puntuación de recuperación.</small>
+  </article>
+  <article>
+    <h2>Registrar o editar mediciones</h2>
+    <p class="pulse-muted">Todos los campos son opcionales. Usa únicamente valores que hayas medido.</p>
+    <form id="pulseForm">
+      <label>Fecha<input id="pulseDate" type="date" required></label>
+      <div class="pulse-form-grid">
+        <label>Sueño (horas)<input id="pulseHours" type="number" min="0" max="24" step="1" inputmode="numeric" placeholder="h"></label>
+        <label>Sueño (minutos)<input id="pulseMinutes" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="min"></label>
+        <label>Pasos<input id="pulseSteps" type="number" min="0" max="100000" step="1" inputmode="numeric"></label>
+        <label>Pulso en reposo (lpm)<input id="pulseHr" type="number" min="1" max="300" step="1" inputmode="numeric"></label>
+        <label>Variabilidad cardíaca (ms)<input id="pulseHrv" type="number" min="1" max="500" step="1" inputmode="numeric"></label>
+      </div>
+      <button class="primary" type="submit">Guardar mediciones</button>
+    </form>
+    <p id="pulseLogStatus" role="status"></p>
+    <small>Los registros quedan en este navegador. No se conectan con Apple Salud ni se importan de la app antigua.</small>
+  </article>
+</section>
+<p id="notice" role="status"></p></main><nav aria-label="Secciones"><button data-id="today">Inicio</button><button data-id="food">Diario</button><button data-id="work">Entreno</button><button data-id="pulse">PULSE</button></nav>
 <script>
 'use strict';
 const el=id=>document.getElementById(id),key='pulso.local.v2',day=()=>new Date().toLocaleDateString('es-ES');
 let db={plans:[{name:'Peso corporal',moves:['Sentadilla','Flexiones']}],log:[],until:0},blocked=false;
 try{const saved=localStorage.getItem(key)??localStorage.getItem("pulso.local.v1");if(saved) db=JSON.parse(saved)}catch{blocked=true;el('notice').textContent='Almacenamiento no disponible. Abre la app en Safari normal.'}
 function save(change,message){if(blocked)return false;try{const stored=localStorage.getItem(key);const next=JSON.parse(stored||JSON.stringify(db));change(next);localStorage.setItem(key,JSON.stringify(next));db=next;draw();el('notice').textContent=message;return true}catch{el('notice').textContent='No se pudo guardar en este navegador.'}}
-function page(id){for(const s of document.querySelectorAll('section'))s.hidden=s.id!==id;for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-current',b.dataset.id===id?'page':'false');el('notice').textContent=blocked?'Almacenamiento no disponible.':'';window.scrollTo(0,0);draw()}
+function page(id){for(const s of document.querySelectorAll('section'))s.hidden=s.id!==id;for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-current',b.dataset.id===id?'page':'false');el('notice').textContent=blocked?'Almacenamiento no disponible.':'';window.scrollTo(0,0);draw();if(id==='pulse')pulseDraw(true)}
 document.querySelector('nav').onclick=e=>{if(e.target.dataset.id)page(e.target.dataset.id)};
 const metrics=[['energy','Energía','kcal'],['protein','Proteína','g'],['carbs','Carbohidratos','g'],['fat','Grasas','g']];
 const fmt=x=>x.toLocaleString('es-ES',{maximumFractionDigits:1});
@@ -238,8 +301,31 @@ function foodHistory(rows){const box=el('meals');box.replaceChildren();const gro
 function progress(){const rows=db.log.filter(x=>x.type==='set'&&x.move===el('progressMove').value),days=new Map(),box=el('progress');box.replaceChildren();for(const x of rows){if(!days.has(x.day))days.set(x.day,[]);days.get(x.day).push(x)}
  if(!days.size)line(box,'Registra una serie para ver tu progreso.');
  for(const [date,items] of [...days].reverse()){const loads=items.map(x=>x.kg).filter(Number.isFinite);line(box,date+' · Series: '+items.length+' · Repeticiones: '+items.reduce((s,x)=>s+x.reps,0)+' · Carga máxima registrada: '+(loads.length?fmt(Math.max(...loads))+' kg':'sin dato'))}}
+
+function updateHomeRings(today,energy){
+ const series=today.filter(row=>row.type==='set').length;
+ let minutes=null;
+ try{minutes=pulseValue(pulseStore()[pulseToday()]?.sleep,0,1440)}catch{}
+ function ring(id,value,unit){
+  const node=el(id);
+  node.textContent=value??'—';
+  el(id+'Unit').textContent=value===null?'Sin datos':unit;
+  node.closest('button').classList.toggle('empty',value===null);
+ }
+ ring('homeCalories',energy.value,energy.partial?'kcal parciales':'kcal');
+ ring('homeSets',series||null,series===1?'serie':'series');
+ ring('homeSleep',minutes===null?null:Math.floor(minutes/60)+' h',minutes===null?'':minutes%60+' min');
+}
+document.querySelector('.home-rings').addEventListener('click',event=>{
+ const button=event.target.closest('button[data-dest]');
+ if(!button)return;
+ if(button.dataset.dest==='pulse')pulseSetDate(pulseToday());
+ page(button.dataset.dest);
+});
+
 function draw(){
  const today=db.log.filter(x=>x.day===day()),food=today.filter(x=>x.type==='meal'),active=today.filter(x=>x.type==='active'),energy=sum(food,'energy');
+ updateHomeRings(today,energy);
  el('date').textContent=day();el('energy').textContent=energy.value??'—';el('counts').textContent=energy.partial?'Total parcial: faltan datos de energía.':food.length?'Según los alimentos registrados.':'Aún no hay alimentos.';
  el('dailyMacros').textContent=metrics.slice(1).map(([key,label])=>{const t=sum(food,key);return label+' '+(t.value===null?'sin dato':t.value+' g'+(t.partial?' (parcial)':''))}).join(' · ');
  el('activeFigure').textContent=active.length?sum(active,'active').value+' kcal':'';el('activeTotal').textContent=active.length?[...new Set(active.map(x=>x.source))].join(', '):'Sin registro de energía activa hoy.';
@@ -298,6 +384,84 @@ el('lookup').onclick=lookup;
 const left=['0001101','0011001','0010011','0111101','0100011','0110001','0101111','0111011','0110111','0001011'],flip=s=>Array.from(s,c=>c==='1'?'0':'1').join(''),right=left.map(flip),g=right.map(s=>[...s].reverse().join('')),parity=['LLLLLL','LLGLGG','LLGGLG','LLGGGL','LGLLGG','LGGLLG','LGGGLL','LGLGLG','LGLGGL','LGGLGL'];
 function decode(pixels){const runs=[];let black=false;for(let x=0;x<pixels.length/4;x++){const i=x*4,b=(pixels[i]+pixels[i+1]+pixels[i+2])/3<128;if(b!==black){runs.push(x);black=b}}for(let j=0;j+59<runs.length;j+=2){const start=runs[j],width=(runs[j+59]-start)/95;let bits='';for(let i=0;i<95;i++){const pos=Math.floor(start+(i+.5)*width)*4;bits+=(pixels[pos]+pixels[pos+1]+pixels[pos+2])/3<128?'1':'0'}if(!bits.startsWith('101')||bits.slice(45,50)!=='01010'||!bits.endsWith('101'))continue;let pattern='',digits='';for(let i=3;i<45;i+=7){const s=bits.slice(i,i+7),v=left.indexOf(s);pattern+=v>=0?'L':'G';digits+=v>=0?v:g.indexOf(s)}digits=parity.indexOf(pattern)+digits;for(let i=50;i<92;i+=7)digits+=right.indexOf(bits.slice(i,i+7));if(/^\d{13}$/.test(digits)&&[...digits].reduce((a,c,i)=>a+Number(c)*(i%2?3:1),0)%10===0)return digits}}
 el('photo').onchange=async e=>{const file=e.target.files[0];if(!file)return;const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();const c=document.createElement('canvas');c.width=Math.min(1800,img.width);c.height=Math.max(1,Math.round(img.height*c.width/img.width));const ctx=c.getContext('2d');ctx.drawImage(img,0,0,c.width,c.height);for(let y=.15;y<.9;y+=.04){const code=decode(ctx.getImageData(0,Math.floor(y*c.height),c.width,1).data);if(code){el('barcode').value=code;await lookup();return}}throw Error()}catch{el('status').textContent='No se pudo leer la foto. Escribe el código o registra el alimento a mano.'}finally{URL.revokeObjectURL(url);el('photo').value=''}};
+// Port of PULSE's manual-entry panel. No old credentials, service worker, or scores.
+const pulseKey='cadentra.pulse.v1';
+const pulseFields={steps:'pulseSteps',hr:'pulseHr',hrv:'pulseHrv'};
+const pulseIdDate=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+const pulseToday=()=>pulseIdDate(new Date());
+const pulseDateFromId=id=>new Date(id+'T12:00:00');
+const pulseValue=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max?v:null;
+function pulseStore(){
+ const parsed=JSON.parse(localStorage.getItem(pulseKey)||'{}');
+ if(!parsed||Array.isArray(parsed)||typeof parsed!=='object')throw Error('Registro no válido');
+ return parsed;
+}
+let pulseSelected=pulseToday();
+function pulseSetDate(id){
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(id)||id>pulseToday()||id<'2000-01-01'||pulseIdDate(pulseDateFromId(id))!==id)return false;
+ pulseSelected=id;
+ el('pulseDate').value=id;
+ el('pulseLogStatus').textContent='';
+ pulseDraw(true);
+ return true;
+}
+function pulseDraw(fill=false){
+ let entry={};
+ try{entry=pulseStore()[pulseSelected]||{}}
+ catch{el('pulseLogStatus').textContent='No se pueden leer las mediciones de PULSE en este navegador.'}
+ const date=pulseDateFromId(pulseSelected);
+ el('pulseSummary').textContent=pulseSelected===pulseToday()?'Resumen de hoy':'Resumen · '+new Intl.DateTimeFormat('es-ES',{day:'numeric',month:'long'}).format(date);
+ const sleep=pulseValue(entry.sleep,0,1440),steps=pulseValue(entry.steps,0,100000),hr=pulseValue(entry.hr,1,300),hrv=pulseValue(entry.hrv,1,500);
+ el('pulseRing').classList.toggle('empty',sleep===null);
+ el('pulseSleepValue').textContent=sleep===null?'—':Math.floor(sleep/60)+' h '+(sleep%60)+' min';
+ el('pulseStepsValue').textContent=steps===null?'Sin datos':fmt(steps);
+ el('pulseHrValue').textContent=hr===null?'Sin datos':fmt(hr)+' lpm';
+ el('pulseHrvValue').textContent=hrv===null?'Sin datos':fmt(hrv)+' ms';
+ const sets=db.log.filter(x=>x.type==='set'&&x.day===date.toLocaleDateString('es-ES'));
+ const reps=sets.reduce((n,x)=>n+(Number.isFinite(x.reps)?x.reps:0),0);
+ el('pulseSetsValue').textContent=sets.length?sets.length+(sets.length===1?' serie':' series')+' · '+reps+' rep.':'Sin series';
+ const week=el('pulseWeek');
+ week.replaceChildren();
+ for(let offset=6;offset>=0;offset--){
+  const day=new Date();
+  day.setHours(12,0,0,0);day.setDate(day.getDate()-offset);
+  const id=pulseIdDate(day),btn=document.createElement('button'),label=document.createElement('span'),number=document.createElement('span');
+  btn.type='button';btn.setAttribute('aria-pressed',String(id===pulseSelected));
+  btn.setAttribute('aria-label',new Intl.DateTimeFormat('es-ES',{dateStyle:'full'}).format(day));
+  label.textContent=['D','L','M','X','J','V','S'][day.getDay()];
+  number.textContent=day.getDate();
+  btn.append(label,number);btn.addEventListener('click',()=>{pulseSetDate(id);week.querySelector('[aria-pressed=true]')?.focus()});week.append(btn);
+ }
+ if(fill){
+  el('pulseDate').max=pulseToday();
+  el('pulseDate').value=pulseSelected;
+  el('pulseHours').value=sleep===null?'':Math.floor(sleep/60);
+  el('pulseMinutes').value=sleep===null?'':sleep%60;
+  for(const [key,val] of Object.entries({steps,hr,hrv}))el(pulseFields[key]).value=val??'';
+ }
+}
+el('pulseDate').min='2000-01-01';
+el('pulseDate').max=pulseToday();
+el('pulseDate').value=pulseSelected;
+el('pulseDate').addEventListener('change',()=>pulseSetDate(el('pulseDate').value));
+el('pulseForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const status=el('pulseLogStatus'),id=el('pulseDate').value;
+ if(id!==pulseSelected){status.textContent='Selecciona una fecha válida antes de guardar.';return}
+ const hours=readNumber('pulseHours'),minutes=readNumber('pulseMinutes');
+ const sleep=hours===null&&minutes===null?null:(hours??0)*60+(minutes??0);
+ if(sleep!==null&&(!Number.isInteger(sleep)||sleep>1440)){status.textContent='El sueño registrado no puede superar 24 horas.';return}
+ const entry={sleep};
+ for(const [key,field] of Object.entries(pulseFields))entry[key]=readNumber(field);
+ if(Object.values(entry).every(x=>x===null)){status.textContent='Introduce al menos una medición para guardar.';return}
+ try{
+  const log=pulseStore();log[id]=entry;
+  localStorage.setItem(pulseKey,JSON.stringify(log));
+  pulseDraw(true);
+  status.textContent='Mediciones guardadas en este navegador.';
+ }catch{status.textContent='No se pudieron guardar las mediciones.'}
+});
+
 el('openFood').onclick=()=>{page('food');el('meal').scrollIntoView({block:'start'});el('nameFood').focus()};editors();options();page('today');el('startup').hidden=true;
 </script><script>var regeneratorRuntime;</script><script>/**
  * @license
